@@ -10,65 +10,11 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
     public int maxJumps = 2;
-<<<<<<< HEAD
-    private int _lives = 3; //internal lives value
-    [SerializeField] private int maxLives = 9;
-    public int lives
-    {
-        get { return _lives; }
-        set
-        {
-            if (value >  maxLives)
-            {
-                _lives = value;
-            }
-            else if (value < 0)
-            {
-                _lives = 0;
-                //go to game over
-            }
-            else if (_lives > value)
-            {
-                _lives = value;
-                //respawn goes here
-            }
-            else
-            {
-                _lives = value;
-            }
-            Debug.Log($"lives were changed to {_lives}");
-        }
-    }
-
-    //C++ style getter/setter
-    //public void SetLives(int lifeValue)
-  //  {
-    //    if (lifeValue > maxLives)
-       // {
-      //      lives = maxLives;
-      //  }
-      //  else if (lifeValue < 0)
-       // {
-       //     lives = 0;
-            //gameover triggers here
-      //  }
-      //  else if (lives > lifeValue)
-      //  {
-      //      lives = lifeValue;
-      //  }
- //   }
-
-   // public int GetLives()
-   // {  
-   //     return lives; 
-  //  }
-=======
     public int maxLives = 9;
     public float initialPowerupDuration = 5f;
     public float jumpForcePowerup = 10;
     public float dashDistance = 5f;
     public float dashTime = 0.2f;
->>>>>>> 9275bdb47d3a6265590344d1bff4584853b89462
     #endregion
 
     #region Component References
@@ -104,7 +50,7 @@ public class PlayerController : MonoBehaviour
 
     //if lives is greater than maxLives, set it to maxLives
     //if lives is less than 0, set it to 0 - and go to game over
-   
+
     private int _lives = 3;
     public int lives
     {
@@ -151,18 +97,11 @@ public class PlayerController : MonoBehaviour
     private float initDashForce => dashDistance / dashTime;
     private float currentDashTime = 0f;
     private int currentJumps = 0;
-<<<<<<< HEAD
-    private float currentPowerupDuration = 0;
-    private float initialJumpForce;
-    public int initialpowerupDuration;
-=======
     private float currentPowerupDuration = 0f;
     private float initialJumpForce = 5f;
->>>>>>> 9275bdb47d3a6265590344d1bff4584853b89462
 
     private Coroutine jumpForceCoroutine = null;
     #endregion
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -176,7 +115,6 @@ public class PlayerController : MonoBehaviour
         gndChk.Init(bc, rb);
 
         rb.sleepMode = RigidbodySleepMode2D.NeverSleep;
-        initialJumpForce = jumpForce;
     }
 
     // Update is called once per frame
@@ -246,31 +184,14 @@ public class PlayerController : MonoBehaviour
     //    }
     //}
 
-<<<<<<< HEAD
-    public void JumpForceChange ()
-    {
-        if (jumpForceCoroutine  != null)
-=======
     public void JumpForceChange()
     {
         if (jumpForceCoroutine != null)
->>>>>>> 9275bdb47d3a6265590344d1bff4584853b89462
         {
             StopCoroutine(jumpForceCoroutine);
             jumpForceCoroutine = null;
             jumpForce = initialJumpForce;
         }
-<<<<<<< HEAD
-        jumpForceCoroutine = StartCoroutine(JumpForceChangeCoroutine());
-
-    }
-    IEnumerator JumpForceChangeCoroutine()
-    {
-        currentPowerupDuration = initialpowerupDuration + currentPowerupDuration;
-        jumpForce = 15;
-
-        yield return new WaitForSeconds(currentPowerupDuration);
-=======
 
         jumpForceCoroutine = StartCoroutine(JumpForceChangeCoroutine());
     }
@@ -290,6 +211,5 @@ public class PlayerController : MonoBehaviour
         jumpForce = initialJumpForce;
         jumpForceCoroutine = null;
         currentPowerupDuration = 0f;
->>>>>>> 9275bdb47d3a6265590344d1bff4584853b89462
     }
 }
