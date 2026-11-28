@@ -223,7 +223,7 @@ TextureImporter:
         width: 0
         height: 0
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -236,11 +236,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: _yoshiCoin
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 134
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a600b476ac8bea46bec35251c4204e0
+      internalID: 638495193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7bc9ab6855855914c931cb87a2faf345
     internalID: 0
     vertices: []
     indices: 
@@ -252,6 +274,7 @@ TextureImporter:
     nameFileIdTable:
       : 2877471580529523173
       Level: -1814154226423123265
+      _yoshiCoin: 638495193
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
