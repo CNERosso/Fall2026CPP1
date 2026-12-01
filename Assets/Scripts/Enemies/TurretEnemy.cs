@@ -5,9 +5,17 @@ using UnityEngine;
 public class TurretEnemy : BaseEnemy
 {
     [SerializeField] private float fireRate = 1.0f; // Time in seconds between shots
+    [SerializeField] private float detectionRange = 3f; 
     private float timeSinceLastShot = 0.0f;
 
     private Shoot shoot;
+
+    private PlayerController playerInstance;
+
+    private void Awake()
+    {
+        GameManager.Instance.OnPlayerSpawned += (player) => playerInstance = player;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void Start()
@@ -28,6 +36,22 @@ public class TurretEnemy : BaseEnemy
     // Update is called once per frame
     void Update()
     {
+        if (!playerInstance)
+        {
+            Debug.LogWarning("TurretEnemy: player instance is null. ensure event is subscribed correctly");
+            return; //exit if playerInstance is null
+        }
+
+        sr.flipX = (playerInstance.transform.position.x < transform.position.x);
+
+        if(!CheckDistance())
+        {
+            sr.color = Color.red; //change colour to red when player is in range
+            return;
+        }
+
+
+
         AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
 
         if (stateInfo.IsName("Idle"))
@@ -39,4 +63,10 @@ public class TurretEnemy : BaseEnemy
             }
         }
     }
+    bool CheckDistance()
+    {
+        float disrtanceToPlayer = Mathf.Abs(playerInstance.transform.position.x - transform.position.x);
+        return disrtanceToPlayer <= detectionRange;
+    }
+
 }
