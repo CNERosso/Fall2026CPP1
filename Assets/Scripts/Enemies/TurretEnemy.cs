@@ -50,8 +50,6 @@ public class TurretEnemy : BaseEnemy
             return;
         }
 
-
-
         AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
 
         if (stateInfo.IsName("Idle"))
@@ -63,6 +61,7 @@ public class TurretEnemy : BaseEnemy
             }
         }
     }
+
     bool CheckDistance()
     {
         float disrtanceToPlayer = Mathf.Abs(playerInstance.transform.position.x - transform.position.x);
